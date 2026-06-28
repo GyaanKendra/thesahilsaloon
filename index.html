@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>THE SAHIL | Ultra-Premium Luxury Salon</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed": "#ffe088",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#efeded",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "surface": "#fbf9f9",
+                        "secondary-fixed": "#e4e2e1",
+                        "surface-variant": "#e4e2e2",
+                        "on-primary-fixed": "#241a00",
+                        "outline-variant": "#d0c5af",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "surface-tint": "#735c00",
+                        "tertiary-container": "#b5b2ae",
+                        "on-secondary-fixed-variant": "#474747",
+                        "tertiary": "#605e5a",
+                        "outline": "#7f7663",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f2f0f0",
+                        "surface-container-high": "#e9e8e7",
+                        "surface-dim": "#dbdad9",
+                        "surface-container-highest": "#e4e2e2",
+                        "background": "#fbf9f9",
+                        "primary-fixed-dim": "#e9c349",
+                        "on-secondary-container": "#656464",
+                        "secondary": "#5f5e5e",
+                        "surface-bright": "#fbf9f9",
+                        "secondary-container": "#e4e2e1",
+                        "on-primary-container": "#554300",
+                        "inverse-surface": "#303031",
+                        "primary-container": "#d4af37",
+                        "surface-container-low": "#f5f3f3",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1b1c1c",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#e9c349",
+                        "on-primary": "#ffffff",
+                        "primary": "#735c00",
+                        "on-tertiary-container": "#464541",
+                        "tertiary-fixed": "#e6e2dd",
+                        "on-tertiary-fixed": "#1c1c19",
+                        "on-primary-fixed-variant": "#574500",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#484743",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#c9c6c1",
+                        "on-background": "#1b1c1c",
+                        "on-surface-variant": "#4d4635"
+                    },
+                    borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" },
+                    spacing: { gutter: "24px", unit: "8px", "section-padding": "100px", "margin-desktop": "64px",
+                        "container-max": "1280px", "margin-mobile": "20px" },
+                    fontFamily: { "headline-lg": ["Playfair Display"], "body-lg": ["Poppins"],
+                        "body-md": ["Poppins"], "display-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"], "headline-md": ["Playfair Display"],
+                        "button": ["Inter"], "display-lg-mobile": ["Playfair Display"],
+                        "label-caps": ["Inter"] },
+                    fontSize: {
+                        "headline-lg": ["40px", { lineHeight: "48px", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "display-lg": ["64px", { lineHeight: "72px", letterSpacing: "-0.02em",
+                            fontWeight: "700" }],
+                        "headline-lg-mobile": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "button": ["14px", { lineHeight: "20px", letterSpacing: "0.05em",
+                            fontWeight: "500" }],
+                        "display-lg-mobile": ["40px", { lineHeight: "48px", letterSpacing: "-0.01em",
+                            fontWeight: "700" }],
+                        "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.1em",
+                            fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gold-underline::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 1px;
+            background: #D4AF37;
+            transition: width 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .gold-underline:hover::after {
+            width: 100%;
+        }
+
+        .shimmer-bg {
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .luxury-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .topbar-link {
+            transition: color 0.3s ease;
+        }
+        .topbar-link:hover {
+            color: #D4AF37;
+        }
+
+        .nav-link {
+            position: relative;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 1.5px;
+            background: #D4AF37;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: #735c00;
+        }
+
+        .mobile-menu-open {
+            overflow: hidden;
+        }
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background: #2C2C2C;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+
+
+        .floating-btn {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .floating-btn:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .gallery-filter-btn {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .gallery-filter-btn.active {
+            border-bottom-color: #D4AF37;
+            color: #2C2C2C;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 4px;
+            position: relative;
+        }
+        .gallery-item img {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+        .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(44, 44, 44, 0.3);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+       .testimonial-card{
+    flex:0 0 calc((100% - 48px)/3);
+}
+
+@media(max-width:768px){
+    .testimonial-card{
+        flex:0 0 100%;
+    }
+}
+
+        .testimonial-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d0c5af;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            padding: 0;
+        }
+        .testimonial-dot.active {
+            background: #D4AF37;
+            transform: scale(1.2);
+        }
+        .testimonial-dot:hover {
+            background: #D4AF37;
+            opacity: 0.7;
+        }
+
+        .offer-card {
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .offer-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.12);
+        }
+
+        .form-input {
+            transition: all 0.3s ease;
+            border: 1px solid #e4e2e2;
+            background: #fbf9f9;
+            padding: 14px 18px;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            border-radius: 4px;
+            outline: none;
+        }
+        .form-input:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+            background: #ffffff;
+        }
+        .form-input::placeholder {
+            color: #a0a0a0;
+        }
+
+        .scroll-top-btn {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            bottom: 100px;
+        }
+        .scroll-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        @media (min-width: 769px) {
+            .scroll-top-btn {
+                bottom: 30px;
+            }
+        }
+
+        .cursor-glow {
+            cursor: none;
+        }
+        @media (max-width: 768px) {
+            .cursor-glow {
+                cursor: auto;
+            }
+        }
+
+        .play-btn {
+            transition: all 0.4s ease;
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.3);
+        }
+
+        .lightbox {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .success-popup {
+            transform: scale(0.9) translateY(20px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .success-popup.active {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+
+        .anchor-offset {
+            scroll-margin-top: 80px;
+        }
+
+        .img-placeholder {
+            background: linear-gradient(135deg, #f5f3f3 25%, #e9e8e7 50%, #f5f3f3 75%);
+            background-size: 200% 200%;
+            animation: shimmer-bg 2s ease-in-out infinite;
+        }
+        @keyframes shimmer-bg {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Brand logo clickable */
+        .brand-link {
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .brand-link:hover {
+            opacity: 0.8;
+        }
+
+        /* Blog card image */
+        .blog-img-wrapper {
+            height: 220px;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        @media (min-width: 768px) {
+            .blog-img-wrapper {
+                height: 280px;
+            }
+        }
+        .blog-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .blog-img-wrapper img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero overlay */
+        .hero-welcome-badge {
+            background: rgba(44, 44, 44, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 6px 20px;
+            border-radius: 4px;
+            display: inline-block;
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #ffe088;
+        }
+
+        /* Top bar - fixed contrast */
+        .top-bar {
+            background: #1a1a1a;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .top-bar a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .top-bar a:hover {
+            color: #D4AF37;
+        }
+        .top-bar .social-icon {
+            color: rgba(255, 255, 255, 0.6);
+            transition: color 0.3s ease;
+        }
+        .top-bar .social-icon:hover {
+            color: #D4AF37;
+        }
+
+        /* Navbar fixed background */
+        .navbar-fixed {
+            background: #fbf9f9;
+            box-shadow: 0 1px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Testimonial slider container */
+        .testimonial-track {
+            display: flex;
+            gap: 24px;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        /* Floating desktop buttons */
+        .desktop-floating {
+            position: fixed;
+            right: 20px;
+            bottom: 100px;
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        @media (max-width: 768px) {
+            .desktop-floating {
+                display: none;
+            }
+        }
+        .desktop-floating .floating-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            background: #ffffff;
+            color: #2C2C2C;
+        }
+        .desktop-floating .floating-btn:hover {
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+        }
+        .desktop-floating .floating-btn.whatsapp {
+            background: #25D366;
+            color: #fff;
+        }
+        .desktop-floating .floating-btn.call {
+            background: #2C2C2C;
+            color: #fff;
+        }
+        .desktop-floating .floating-btn.book {
+            background: #D4AF37;
+            color: #fff;
+        }
+
+        /* Bottom nav - mobile only */
+        .bottom-nav {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .bottom-nav {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+    <!-- ===== TOP INFORMATION BAR ===== -->
+   <div class="top-bar hidden md:block text-xs py-2.5 border-b border-white/5">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <a href="tel:7670824489" class="flex items-center gap-1.5 topbar-link transition-colors text-white/80 hover:text-primary-fixed">
+                    <span class="material-symbols-outlined text-sm text-primary-fixed">call</span>
+                    <span>76708 24489</span>
+                </a>
+                <a href="mailto:thesahilsaloon@gmail.com" class="flex items-center gap-1.5 topbar-link transition-colors text-white/80 hover:text-primary-fixed">
+                    <span class="material-symbols-outlined text-sm text-primary-fixed">mail</span>
+                    <span>thesahilsaloon@gmail.com</span>
+                </a>
+                <span class="flex items-center gap-1.5 text-white/60">
+                    <span class="material-symbols-outlined text-sm text-primary-fixed">schedule</span>
+                    <span>Open Daily 10:00 AM – 9:00 PM</span>
+                </span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" aria-label="Instagram" class="social-icon text-white/60 hover:text-primary-fixed transition-colors">
+                    <span class="material-symbols-outlined text-lg">photo_camera</span>
+                </a>
+                <a href="#" aria-label="Facebook" class="social-icon text-white/60 hover:text-primary-fixed transition-colors">
+                    <span class="material-symbols-outlined text-lg">public</span>
+                </a>
+                <a href="#" aria-label="WhatsApp" class="social-icon text-white/60 hover:text-primary-fixed transition-colors">
+                    <span class="material-symbols-outlined text-lg">chat</span>
+                </a>
+            </div>
+        </div>
+    </div>  
+
+    <!-- ===== STICKY NAVBAR ===== -->
+<!---<nav id="navbar" class="fixed top-[44px] md:top-[44px] w-full z-[50] navbar-fixed transition-all duration-300">-->
+    <nav id="navbar" class="fixed top-0 w-full z-50 navbar-fixed transition-all duration-300" style="top:0;">
+        <div class="py-3 md:py-4 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#home" class="brand-link flex flex-col leading-tight no-underline">
+                <span class="font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-widest text-primary whitespace-nowrap">THE SAHIL</span>
+<span class="block w-full text-center uppercase text-[10px] md:text-[11px] tracking-[0.72em] text-primary/70 leading-none mt-1">
+    SALOON
+</span>
+               <!--- <span class="font-label-caps text-[9px] md:text-[10px] tracking-[0.25em] text-primary/70 uppercase -mt-0.5 text-center">Saloon</span>-->
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-6 lg:gap-8">
+                <a class="nav-link text-on-surface-variant" href="#home">Home</a>
+                <a class="nav-link text-on-surface-variant" href="#about">About</a>
+                <a class="nav-link text-on-surface-variant" href="#services">Services</a>
+                <a class="nav-link text-on-surface-variant" href="#gallery">Gallery</a>
+                <a class="nav-link text-on-surface-variant" href="#blog">Blog</a>
+                <a class="nav-link text-on-surface-variant" href="#contact">Contact</a>
+                <a href="#book" class="font-button text-button bg-inverse-surface text-surface px-6 py-2.5 rounded-none hover:bg-primary-container hover:text-on-primary-container transition-all duration-300 tracking-widest uppercase text-xs whitespace-nowrap">
+                    Book Now
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button id="hamburger" class="md:hidden hamburger flex flex-col gap-1.5 p-1" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== MOBILE FULL-SCREEN MENU ===== -->
+<div id="mobileMenu" class="fixed inset-0 z-40 bg-surface md:hidden mobile-menu flex flex-col justify-center items-center gap-6 px-8 pt-20 pb-12 overflow-y-auto">
+<!---    <div id="mobileMenu" class="fixed inset-0 z-40 bg-surface/98 backdrop-blur-xl md:hidden mobile-menu flex flex-col justify-center items-center gap-6 px-8 pt-20 pb-12 overflow-y-auto">-->
+	<a href="#home" class="mobile-nav-link text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" style="font-family:'Playfair Display',serif;">Home</a>
+        <a href="#about" class="mobile-nav-link text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" style="font-family:'Playfair Display',serif;">About</a>
+        <a href="#services" class="mobile-nav-link text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" style="font-family:'Playfair Display',serif;">Services</a>
+        <a href="#gallery" class="mobile-nav-link text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" style="font-family:'Playfair Display',serif;">Gallery</a>
+        <a href="#blog" class="mobile-nav-link text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" style="font-family:'Playfair Display',serif;">Blog</a>
+        <a href="#contact" class="mobile-nav-link text-2xl font-headline-md text-on-surface hover:text-primary transition-colors" style="font-family:'Playfair Display',serif;">Contact</a>
+        <a href="#book" class="font-button text-button bg-inverse-surface text-surface px-10 py-4 text-center hover:bg-primary-container hover:text-on-primary-container transition-all duration-300 tracking-widest uppercase text-sm w-full max-w-xs mt-4">
+            Book Now
+        </a>
+    </div>
+
+    <main>
+        <!-- ===== HERO SECTION ===== -->
+        <section class="relative h-screen flex items-center overflow-hidden" id="home">
+            <div class="absolute inset-0 z-0">
+                <div class="w-full h-full bg-cover bg-center brightness-75" style="background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80')"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-black/50"></div>
+            </div>
+            <div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full">
+                <div class="max-w-3xl space-y-6 reveal">
+                    <div class="hero-welcome-badge">Welcome to THE SAHIL</div>
+                    <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-surface leading-tight drop-shadow-lg">
+                        Experience Luxury. <br />Redefine Your Style.
+                    </h1>
+                    <p class="font-body-lg text-body-lg text-surface/90 max-w-xl italic drop-shadow">
+                        Where elegance meets perfection. Discover the art of personalized grooming in an atmosphere of quiet luxury.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#book" class="font-button text-button bg-primary-container text-on-primary-container px-8 md:px-10 py-4 md:py-5 hover:bg-on-surface hover:text-surface transition-all duration-500 tracking-widest uppercase text-sm">
+                            Book Appointment
+                        </a>
+                        <a href="#services" class="font-button text-button border border-surface text-surface px-8 md:px-10 py-4 md:py-5 hover:bg-surface/10 transition-all duration-500 tracking-widest uppercase text-sm">
+                            Explore Services
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce z-10">
+                <span class="material-symbols-outlined text-surface text-4xl drop-shadow">keyboard_double_arrow_down</span>
+            </div>
+            <!-- Floating particles -->
+            <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                <span class="absolute top-[15%] left-[10%] w-1 h-1 bg-primary-fixed/20 rounded-full animate-pulse" style="animation-duration:4s;"></span>
+                <span class="absolute top-[30%] right-[15%] w-1.5 h-1.5 bg-primary-fixed/15 rounded-full animate-pulse" style="animation-duration:5s;animation-delay:1s;"></span>
+                <span class="absolute bottom-[25%] left-[20%] w-1 h-1 bg-primary-fixed/25 rounded-full animate-pulse" style="animation-duration:3.5s;animation-delay:0.5s;"></span>
+                <span class="absolute top-[60%] right-[8%] w-2 h-2 bg-primary-fixed/10 rounded-full animate-pulse" style="animation-duration:6s;animation-delay:2s;"></span>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT SECTION ===== -->
+        <section class="bg-surface py-section-padding relative anchor-offset" id="about">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+                    <div class="md:col-span-5 reveal">
+                        <div class="relative">
+                            <div class="aspect-[4/5] overflow-hidden rounded-sm">
+                                <img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" alt="Professional stylist working in a luxury salon" src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=800&q=80" loading="lazy" />
+                            </div>
+                            <div class="absolute -bottom-8 -right-8 p-8 md:p-10 hidden lg:block shadow-2xl" style="background:linear-gradient(135deg,#D4AF37,#b8942e);border-radius:4px;">
+                                <div class="text-white text-center">
+                                    <span class="block font-headline-lg text-4xl md:text-5xl">15+</span>
+                                    <span class="font-label-caps text-xs tracking-[0.2em] uppercase">Years of Mastery</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-7 space-y-6 md:pl-12 reveal">
+                        <span class="font-label-caps text-label-caps text-primary tracking-[0.3em] uppercase">The Sahil Story</span>
+                        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Meticulous Craft, <br />Unparalleled Luxury.</h2>
+                        <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                            Founded on the principles of classic artistry and modern sophistication, The Sahil is more than a salon—it is a sanctuary for those who appreciate the finer things. Every cut, color, and treatment is a bespoke experience tailored to your unique identity.
+                        </p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 border-t border-outline-variant/30">
+                            <div>
+                                <span class="block font-headline-md text-primary text-2xl">15+</span>
+                                <span class="font-body-md text-on-surface-variant text-sm">Years Experience</span>
+                            </div>
+                            <div>
+                                <span class="block font-headline-md text-primary text-2xl">24k+</span>
+                                <span class="font-body-md text-on-surface-variant text-sm">Happy Clients</span>
+                            </div>
+                            <div>
+                                <span class="block font-headline-md text-primary text-2xl">50+</span>
+                                <span class="font-body-md text-on-surface-variant text-sm">Luxury Services</span>
+                            </div>
+                            <div>
+                                <span class="block font-headline-md text-primary text-2xl">98%</span>
+                                <span class="font-body-md text-on-surface-variant text-sm">Satisfaction</span>
+                            </div>
+                        </div>
+                        <a href="#about" class="group flex items-center gap-4 font-button text-button text-primary hover:text-on-surface transition-colors">
+                            Read Our Full Story
+                            <span class="material-symbols-outlined transition-transform group-hover:translate-x-2">arrow_right_alt</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SERVICES SECTION ===== -->
+        <section class="bg-surface-container-low py-section-padding anchor-offset" id="services">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-16 reveal">
+                    <span class="font-label-caps text-label-caps text-primary tracking-[0.3em] uppercase">Premium Services</span>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-4">Luxury Grooming &amp; Beauty</h2>
+                    <p class="font-body-md text-on-surface-variant max-w-2xl mx-auto mt-3">Indulge in a curated selection of premium services designed to elevate your style and well-being.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">content_cut</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Hair Cut</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Precision &amp; style</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">style</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Hair Styling</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Editorial looks</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">spa</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Hair Spa</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Rejuvenating care</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">colorize</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Hair Coloring</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Bespoke tones</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">water_drop</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Hair Wash</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Pure refreshment</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">healing</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Hair Treatment</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Restorative therapy</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">flash_on</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Keratin</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Sleek &amp; smooth</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">smooth</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Smoothening</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Effortless shine</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">autorenew</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Rebonding</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Flawless texture</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">biotech</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Hair Botox</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Ultimate repair</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">scalp</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Scalp Treatment</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Healthy roots</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">face</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Beard Grooming</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Artisan shaping</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">face_6</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Facial</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Radiance renewal</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">cleaning</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Cleanup</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Deep refresh</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">headphones</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Head Massage</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Tension relief</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">bride</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Bridal Makeup</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Dream wedding look</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">celebration</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Party Makeup</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Glamorous evenings</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">child_care</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Kids Haircut</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Gentle &amp; fun</p>
+                    </div>
+                    <div class="service-card bg-surface p-6 rounded-sm text-center border border-outline-variant/10 hover:border-primary-container/30 transition-all md:col-span-1">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">workspace_premium</span>
+                        <h4 class="font-headline-md text-sm md:text-base text-on-surface">Premium Groom</h4>
+                        <p class="font-body-md text-xs text-on-surface-variant mt-1">Ultimate experience</p>
+                    </div>
+                </div>
+                <div class="text-center mt-10 reveal">
+                    <a href="#book" class="font-button text-button bg-inverse-surface text-surface px-10 py-4 hover:bg-primary-container hover:text-on-primary-container transition-all duration-500 tracking-widest uppercase text-sm inline-block">
+                        Book Your Service
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== WHY CHOOSE US ===== -->
+        <section class="bg-surface py-section-padding anchor-offset" id="why">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-16 reveal">
+                    <span class="font-label-caps text-label-caps text-primary tracking-[0.3em] uppercase">Excellence Defined</span>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-4">Why Choose The Sahil</h2>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    <div class="bg-surface-container-low p-6 text-center rounded-sm border border-outline-variant/10 hover:border-primary-container/30 transition-all reveal">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">verified</span>
+                        <h4 class="font-headline-md text-sm text-on-surface">Certified Pros</h4>
+                    </div>
+                    <div class="bg-surface-container-low p-6 text-center rounded-sm border border-outline-variant/10 hover:border-primary-container/30 transition-all reveal">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">spa</span>
+                        <h4 class="font-headline-md text-sm text-on-surface">Premium Products</h4>
+                    </div>
+                    <div class="bg-surface-container-low p-1 text-center rounded-sm border border-outline-variant/10 hover:border-primary-container/30 transition-all reveal">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">precise</span>
+                        <h4 class="font-headline-md text-sm text-on-surface">Modern Equipment</h4>
+                    </div>
+                    <div class="bg-surface-container-low p-6 text-center rounded-sm border border-outline-variant/10 hover:border-primary-container/30 transition-all reveal">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">diamond</span>
+                        <h4 class="font-headline-md text-sm text-on-surface">Luxury Interior</h4>
+                    </div>
+                    <div class="bg-surface-container-low p-6 text-center rounded-sm border border-outline-variant/10 hover:border-primary-container/30 transition-all reveal">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">sanitizer</span>
+                        <h4 class="font-headline-md text-sm text-on-surface">Highly Hygienic</h4>
+                    </div>
+                    <div class="bg-surface-container-low p-6 text-center rounded-sm border border-outline-variant/10 hover:border-primary-container/30 transition-all reveal">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">star</span>
+                        <h4 class="font-headline-md text-sm text-on-surface">Experienced Stylists</h4>
+                    </div>
+                    <div class="bg-surface-container-low p-6 text-center rounded-sm border border-outline-variant/10 hover:border-primary-container/30 transition-all reveal">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">monetization_on</span>
+                        <h4 class="font-headline-md text-sm text-on-surface">Affordable Luxury</h4>
+                    </div>
+                    <div class="bg-surface-container-low p-6 text-center rounded-sm border border-outline-variant/10 hover:border-primary-container/30 transition-all reveal">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">chair</span>
+                        <h4 class="font-headline-md text-sm text-on-surface">Comfortable Lounge</h4>
+                    </div>
+                    <div class="bg-surface-container-low p-6 text-center rounded-sm border border-outline-variant/10 hover:border-primary-container/30 transition-all reveal">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">chat</span>
+                        <h4 class="font-headline-md text-sm text-on-surface">Personalized Consult</h4>
+                    </div>
+                    <div class="bg-surface-container-low p-6 text-center rounded-sm border border-outline-variant/10 hover:border-primary-container/30 transition-all reveal">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-3">emoji_emotions</span>
+                        <h4 class="font-headline-md text-sm text-on-surface">Customer Satisfaction</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== GALLERY SECTION ===== -->
+        <section class="bg-surface-container-low py-section-padding anchor-offset" id="gallery">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-12 reveal">
+                    <span class="font-label-caps text-label-caps text-primary tracking-[0.3em] uppercase">Our Work</span>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-4">Gallery</h2>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3 md:gap-6 mb-10 reveal">
+                    <button class="gallery-filter-btn active font-label-caps text-xs tracking-[0.15em] text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-all" data-filter="all">All</button>
+                    <button class="gallery-filter-btn font-label-caps text-xs tracking-[0.15em] text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-all" data-filter="hair">Hair</button>
+                    <button class="gallery-filter-btn font-label-caps text-xs tracking-[0.15em] text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-all" data-filter="beard">Beard</button>
+                    <button class="gallery-filter-btn font-label-caps text-xs tracking-[0.15em] text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-all" data-filter="facial">Facial</button>
+                    <button class="gallery-filter-btn font-label-caps text-xs tracking-[0.15em] text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-all" data-filter="bridal">Bridal</button>
+                    <button class="gallery-filter-btn font-label-caps text-xs tracking-[0.15em] text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-all" data-filter="interior">Interior</button>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4" id="galleryGrid">
+                    <div class="gallery-item aspect-square" data-category="hair">
+                        <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80" alt="Hair styling" loading="lazy" />
+                        <div class="overlay"><span class="text-white font-label-caps text-xs tracking-[0.2em] uppercase">Hair</span></div>
+                    </div>
+                    <div class="gallery-item aspect-square" data-category="beard">
+                        <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80" alt="Beard grooming" loading="lazy" />
+                        <div class="overlay"><span class="text-white font-label-caps text-xs tracking-[0.2em] uppercase">Beard</span></div>
+                    </div>
+                    <div class="gallery-item aspect-square" data-category="facial">
+                        <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Facial treatment" loading="lazy" />
+                        <div class="overlay"><span class="text-white font-label-caps text-xs tracking-[0.2em] uppercase">Facial</span></div>
+                    </div>
+                    <div class="gallery-item aspect-square" data-category="bridal">
+                        <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80" alt="Bridal makeup" loading="lazy" />
+                        <div class="overlay"><span class="text-white font-label-caps text-xs tracking-[0.2em] uppercase">Bridal</span></div>
+                    </div>
+                    <div class="gallery-item aspect-square" data-category="interior">
+                        <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Salon interior" loading="lazy" />
+                        <div class="overlay"><span class="text-white font-label-caps text-xs tracking-[0.2em] uppercase">Interior</span></div>
+                    </div>
+                    <div class="gallery-item aspect-square" data-category="hair">
+                        <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80" alt="Hair coloring" loading="lazy" />
+                        <div class="overlay"><span class="text-white font-label-caps text-xs tracking-[0.2em] uppercase">Hair</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== OFFERS SECTION ===== -->
+        <section class="bg-surface py-section-padding anchor-offset" id="offers">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-14 reveal">
+                    <span class="font-label-caps text-label-caps text-primary tracking-[0.3em] uppercase">Exclusive Offers</span>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-4">Luxury Deals &amp; Packages</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="offer-card bg-surface-container-low p-8 rounded-sm border border-outline-variant/10 text-center reveal">
+                        <span class="material-symbols-outlined text-4xl text-primary mb-4">celebration</span>
+                        <h4 class="font-headline-md text-lg text-on-surface">Festival Offers</h4>
+                        <p class="font-body-md text-on-surface-variant text-sm mt-2">Exclusive festive discounts on premium services.</p>
+                        <a href="#book" class="inline-block mt-4 font-button text-button text-primary hover:text-on-surface transition-colors">Learn More →</a>
+                    </div>
+                    <div class="offer-card bg-surface-container-low p-8 rounded-sm border border-outline-variant/10 text-center reveal">
+                        <span class="material-symbols-outlined text-4xl text-primary mb-4">school</span>
+                        <h4 class="font-headline-md text-lg text-on-surface">Student Discount</h4>
+                        <p class="font-body-md text-on-surface-variant text-sm mt-2">Special rates for students with valid ID.</p>
+                        <a href="#book" class="inline-block mt-4 font-button text-button text-primary hover:text-on-surface transition-colors">Learn More →</a>
+                    </div>
+                    <div class="offer-card bg-surface-container-low p-8 rounded-sm border border-outline-variant/10 text-center reveal">
+                        <span class="material-symbols-outlined text-4xl text-primary mb-4">wedding</span>
+                        <h4 class="font-headline-md text-lg text-on-surface">Wedding Packages</h4>
+                        <p class="font-body-md text-on-surface-variant text-sm mt-2">Complete bridal &amp; groom grooming experiences.</p>
+                        <a href="#book" class="inline-block mt-4 font-button text-button text-primary hover:text-on-surface transition-colors">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TESTIMONIALS ===== -->
+        <section class="bg-surface-container-low py-section-padding overflow-hidden anchor-offset" id="testimonials">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-12 reveal">
+                    <span class="font-label-caps text-label-caps text-primary tracking-[0.3em] uppercase">Voices of Excellence</span>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-4">Client Testimonials</h2>
+                </div>
+                <div class="relative overflow-hidden">
+                    <div class="testimonial-track" id="testimonialTrack">
+                        <!-- 8 Testimonials -->
+                        <div class="testimonial-card bg-surface p-6 md:p-8 rounded-sm border border-outline-variant/10">
+                            <div class="flex text-primary-fixed mb-3">
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant italic text-sm md:text-base">"The Sahil redefined my understanding of grooming. It's not just a haircut; it's a therapeutic ritual in the most stunning environment."</p>
+                            <div class="flex items-center gap-4 mt-4">
+                                <div class="w-10 h-10 rounded-full overflow-hidden bg-outline-variant/20">
+                                    <img class="w-full h-full object-cover" src="https://randomuser.me/api/portraits/men/32.jpg" alt="James Harrington" loading="lazy" />
+                                </div>
+                                <div>
+                                    <h4 class="font-headline-md text-sm text-on-surface">James Harrington</h4>
+                                    <p class="font-label-caps text-[10px] text-on-surface-variant">Creative Director</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card bg-surface p-6 md:p-8 rounded-sm border border-outline-variant/10">
+                            <div class="flex text-primary-fixed mb-3">
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant italic text-sm md:text-base">"Unmatched attention to detail. The team truly listens and delivers a look that perfectly aligns with my lifestyle."</p>
+                            <div class="flex items-center gap-4 mt-4">
+                                <div class="w-10 h-10 rounded-full overflow-hidden bg-outline-variant/20">
+                                    <img class="w-full h-full object-cover" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Elena Rossi" loading="lazy" />
+                                </div>
+                                <div>
+                                    <h4 class="font-headline-md text-sm text-on-surface">Elena Rossi</h4>
+                                    <p class="font-label-caps text-[10px] text-on-surface-variant">Interior Architect</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card bg-surface p-6 md:p-8 rounded-sm border border-outline-variant/10">
+                            <div class="flex text-primary-fixed mb-3">
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant italic text-sm md:text-base">"I travel 50 miles just for their hair spa treatment. It's the only place I trust with my hair care. Professionalism at its peak."</p>
+                            <div class="flex items-center gap-4 mt-4">
+                                <div class="w-10 h-10 rounded-full overflow-hidden bg-outline-variant/20">
+                                    <img class="w-full h-full object-cover" src="https://randomuser.me/api/portraits/men/65.jpg" alt="Julian Vance" loading="lazy" />
+                                </div>
+                                <div>
+                                    <h4 class="font-headline-md text-sm text-on-surface">Julian Vance</h4>
+                                    <p class="font-label-caps text-[10px] text-on-surface-variant">Venture Capitalist</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card bg-surface p-6 md:p-8 rounded-sm border border-outline-variant/10">
+                            <div class="flex text-primary-fixed mb-3">
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant italic text-sm md:text-base">"Absolutely phenomenal experience! The ambiance, the service, the results — everything was top-tier. Highly recommended."</p>
+                            <div class="flex items-center gap-4 mt-4">
+                                <div class="w-10 h-10 rounded-full overflow-hidden bg-outline-variant/20">
+                                    <img class="w-full h-full object-cover" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sarah Mitchell" loading="lazy" />
+                                </div>
+                                <div>
+                                    <h4 class="font-headline-md text-sm text-on-surface">Sarah Mitchell</h4>
+                                    <p class="font-label-caps text-[10px] text-on-surface-variant">Google Review</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card bg-surface p-6 md:p-8 rounded-sm border border-outline-variant/10">
+                            <div class="flex text-primary-fixed mb-3">
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant italic text-sm md:text-base">"The best salon experience I've ever had. The stylists are true artists and the atmosphere is pure luxury."</p>
+                            <div class="flex items-center gap-4 mt-4">
+                                <div class="w-10 h-10 rounded-full overflow-hidden bg-outline-variant/20">
+                                    <img class="w-full h-full object-cover" src="https://randomuser.me/api/portraits/men/22.jpg" alt="David Chen" loading="lazy" />
+                                </div>
+                                <div>
+                                    <h4 class="font-headline-md text-sm text-on-surface">David Chen</h4>
+                                    <p class="font-label-caps text-[10px] text-on-surface-variant">Entrepreneur</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card bg-surface p-6 md:p-8 rounded-sm border border-outline-variant/10">
+                            <div class="flex text-primary-fixed mb-3">
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant italic text-sm md:text-base">"From the moment I walked in, I felt like royalty. The attention to detail and personalized care is unmatched."</p>
+                            <div class="flex items-center gap-4 mt-4">
+                                <div class="w-10 h-10 rounded-full overflow-hidden bg-outline-variant/20">
+                                    <img class="w-full h-full object-cover" src="https://randomuser.me/api/portraits/women/33.jpg" alt="Amara Singh" loading="lazy" />
+                                </div>
+                                <div>
+                                    <h4 class="font-headline-md text-sm text-on-surface">Amara Singh</h4>
+                                    <p class="font-label-caps text-[10px] text-on-surface-variant">Fashion Designer</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card bg-surface p-6 md:p-8 rounded-sm border border-outline-variant/10">
+                            <div class="flex text-primary-fixed mb-3">
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant italic text-sm md:text-base">"The Sahil is my go-to for every special occasion. They always exceed my expectations with their artistry."</p>
+                            <div class="flex items-center gap-4 mt-4">
+                                <div class="w-10 h-10 rounded-full overflow-hidden bg-outline-variant/20">
+                                    <img class="w-full h-full object-cover" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Michael Torres" loading="lazy" />
+                                </div>
+                                <div>
+                                    <h4 class="font-headline-md text-sm text-on-surface">Michael Torres</h4>
+                                    <p class="font-label-caps text-[10px] text-on-surface-variant">TV Producer</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card bg-surface p-6 md:p-8 rounded-sm border border-outline-variant/10">
+                            <div class="flex text-primary-fixed mb-3">
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                                <span class="material-symbols-outlined" style="font-variation-settings:'FILL'1;">star</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant italic text-sm md:text-base">"A truly luxurious experience from start to finish. I always leave feeling refreshed and looking my best."</p>
+                            <div class="flex items-center gap-4 mt-4">
+                                <div class="w-10 h-10 rounded-full overflow-hidden bg-outline-variant/20">
+                                    <img class="w-full h-full object-cover" src="https://randomuser.me/api/portraits/women/56.jpg" alt="Priya Sharma" loading="lazy" />
+                                </div>
+                                <div>
+                                    <h4 class="font-headline-md text-sm text-on-surface">Priya Sharma</h4>
+                                    <p class="font-label-caps text-[10px] text-on-surface-variant">Marketing Executive</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Dots -->
+                <div class="flex justify-center gap-2 mt-8" id="testimonialDots"></div>
+            </div>
+        </section>
+
+        <!-- ===== BLOG SECTION ===== -->
+        <section class="bg-surface py-section-padding anchor-offset" id="blog">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-14 reveal">
+                    <span class="font-label-caps text-label-caps text-primary tracking-[0.3em] uppercase">Latest Updates</span>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-4">From Our Blog</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-surface-container-low p-6 rounded-sm border border-outline-variant/10 reveal">
+                        <div class="blog-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Hair care tips" loading="lazy" />
+                        </div>
+                        <span class="font-label-caps text-[10px] text-primary tracking-[0.15em] uppercase mt-4 block">Hair Care</span>
+                        <h4 class="font-headline-md text-base text-on-surface mt-2">5 Essential Hair Care Tips for Winter</h4>
+                        <p class="font-body-md text-sm text-on-surface-variant mt-1">Keep your locks luscious and healthy through the colder months with these expert tips.</p>
+                        <a href="#" class="inline-block mt-3 font-button text-button text-primary hover:text-on-surface transition-colors text-sm">Read More →</a>
+                    </div>
+                    <div class="bg-surface-container-low p-6 rounded-sm border border-outline-variant/10 reveal">
+                        <div class="blog-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Bridal makeup" loading="lazy" />
+                        </div>
+                        <span class="font-label-caps text-[10px] text-primary tracking-[0.15em] uppercase mt-4 block">Bridal</span>
+                        <h4 class="font-headline-md text-base text-on-surface mt-2">The Ultimate Bridal Grooming Guide</h4>
+                        <p class="font-body-md text-sm text-on-surface-variant mt-1">Everything you need to know for your dream wedding look, from trial to the big day.</p>
+                        <a href="#" class="inline-block mt-3 font-button text-button text-primary hover:text-on-surface transition-colors text-sm">Read More →</a>
+                    </div>
+                    <div class="bg-surface-container-low p-6 rounded-sm border border-outline-variant/10 reveal">
+                        <div class="blog-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80" alt="Beard grooming" loading="lazy" />
+                        </div>
+                        <span class="font-label-caps text-[10px] text-primary tracking-[0.15em] uppercase mt-4 block">Grooming</span>
+                        <h4 class="font-headline-md text-base text-on-surface mt-2">Mastering the Art of Beard Grooming</h4>
+                        <p class="font-body-md text-sm text-on-surface-variant mt-1">Achieve the perfect beard with our expert styling and maintenance techniques.</p>
+                        <a href="#" class="inline-block mt-3 font-button text-button text-primary hover:text-on-surface transition-colors text-sm">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== APPOINTMENT BOOKING ===== -->
+        <section class="bg-surface-container-low py-section-padding anchor-offset" id="book">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                    <div class="reveal">
+                        <span class="font-label-caps text-label-caps text-primary tracking-[0.3em] uppercase">Book Your Session</span>
+                        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-4">Reserve Your Luxury Experience</h2>
+                        <p class="font-body-md text-on-surface-variant mt-4">Complete the form and our concierge will confirm your appointment within 2 hours.</p>
+                        <div class="mt-8 space-y-4">
+                            <div class="flex items-center gap-4 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-primary">call</span>
+                                <span>76708 24489</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-primary">mail</span>
+                                <span>thesahilsaloon@gmail.com</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-primary">schedule</span>
+                                <span>Open Daily 10:00 AM – 9:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="mt-8 flex flex-wrap gap-4">
+                            <a href="tel:7670824489" class="font-button text-button bg-inverse-surface text-surface px-8 py-4 hover:bg-primary-container hover:text-on-primary-container transition-all duration-300 tracking-widest uppercase text-sm">Call Now</a>
+                            <a href="#" class="font-button text-button border border-inverse-surface text-on-surface px-8 py-4 hover:bg-inverse-surface hover:text-surface transition-all duration-300 tracking-widest uppercase text-sm">WhatsApp</a>
+                        </div>
+                    </div>
+                    <div class="bg-surface p-6 md:p-10 rounded-sm shadow-lg border border-outline-variant/10 reveal">
+                        <form id="bookingForm" class="space-y-5" onsubmit="handleBooking(event)">
+                            <div>
+                                <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Full Name</label>
+                                <input type="text" class="form-input" placeholder="Your full name" required />
+                            </div>
+                            <div>
+                                <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Phone Number</label>
+                                <input type="tel" class="form-input" placeholder="Your phone number" required />
+                            </div>
+                            <div>
+                                <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Email</label>
+                                <input type="email" class="form-input" placeholder="Your email address" required />
+                            </div>
+                            <div>
+                                <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Select Service</label>
+                                <select class="form-input appearance-none bg-surface">
+                                    <option value="">Choose a service</option>
+                                    <option>Hair Cut</option>
+                                    <option>Hair Styling</option>
+                                    <option>Hair Spa</option>
+                                    <option>Hair Coloring</option>
+                                    <option>Hair Treatment</option>
+                                    <option>Keratin</option>
+                                    <option>Smoothening</option>
+                                    <option>Rebonding</option>
+                                    <option>Hair Botox</option>
+                                    <option>Scalp Treatment</option>
+                                    <option>Beard Grooming</option>
+                                    <option>Facial</option>
+                                    <option>Cleanup</option>
+                                    <option>Head Massage</option>
+                                    <option>Bridal Makeup</option>
+                                    <option>Party Makeup</option>
+                                    <option>Kids Haircut</option>
+                                    <option>Premium Groom Package</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Preferred Date</label>
+                                    <input type="date" class="form-input" required />
+                                </div>
+                                <div>
+                                    <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Preferred Time</label>
+                                    <input type="time" class="form-input" required />
+                                </div>
+                            </div>
+                            <div>
+                                <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Message (Optional)</label>
+                                <textarea class="form-input" rows="3" placeholder="Any special requests..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full font-button text-button bg-inverse-surface text-surface py-4 hover:bg-primary-container hover:text-on-primary-container transition-all duration-500 tracking-widest uppercase text-sm">
+                                Book Appointment
+                            </button>
+                        </form>
+                        <div id="successPopup" class="success-popup fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4" style="display:none;">
+                            <div class="bg-surface p-8 md:p-12 max-w-md w-full text-center rounded-sm shadow-2xl">
+                                <span class="material-symbols-outlined text-6xl text-primary-fixed" style="font-variation-settings:'FILL'1;">check_circle</span>
+                                <h3 class="font-headline-md text-xl text-on-surface mt-4">Appointment Confirmed!</h3>
+                                <p class="font-body-md text-on-surface-variant mt-2">We'll reach out to you within 2 hours to confirm your booking.</p>
+                                <button onclick="closeSuccess()" class="mt-6 font-button text-button bg-inverse-surface text-surface px-8 py-3 hover:bg-primary-container hover:text-on-primary-container transition-all tracking-widest uppercase text-sm">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT SECTION ===== -->
+        <section class="bg-surface py-section-padding anchor-offset" id="contact">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-14 reveal">
+                    <span class="font-label-caps text-label-caps text-primary tracking-[0.3em] uppercase">Get in Touch</span>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-4">Contact Us</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-6 reveal">
+                        <div class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-primary text-2xl">call</span>
+                            <div>
+                                <h4 class="font-headline-md text-sm text-on-surface">Phone</h4>
+                                <p class="font-body-md text-on-surface-variant">76708 24489</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-primary text-2xl">mail</span>
+                            <div>
+                                <h4 class="font-headline-md text-sm text-on-surface">Email</h4>
+                                <p class="font-body-md text-on-surface-variant">thesahilsaloon@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-primary text-2xl">location_on</span>
+                            <div>
+                                <h4 class="font-headline-md text-sm text-on-surface">Address</h4>
+                                <p class="font-body-md text-on-surface-variant">Jatiya Bazar, Mohalla Pathano Ka, Sikar, PIN 332001</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-primary text-2xl">schedule</span>
+                            <div>
+                                <h4 class="font-headline-md text-sm text-on-surface">Business Hours</h4>
+                                <p class="font-body-md text-on-surface-variant">Open Daily 10:00 AM – 9:00 PM</p>
+                            </div>
+                        </div>
+                       <div class="flex gap-4 pt-4">
+
+    <!-- Instagram -->
+    <a href="#" aria-label="Instagram" class="w-12 h-12 border border-outline-variant/30 flex items-center justify-center rounded-sm hover:bg-primary-container hover:border-primary-container transition-all text-on-surface-variant hover:text-on-surface">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.76 3.76 0 0 0 4 7.75v8.5A3.76 3.76 0 0 0 7.75 20h8.5A3.76 3.76 0 0 0 20 16.25v-8.5A3.76 3.76 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-.9a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/>
+        </svg>
+    </a>
+
+    <!-- Facebook -->
+    <a href="#" aria-label="Facebook" class="w-12 h-12 border border-outline-variant/30 flex items-center justify-center rounded-sm hover:bg-primary-container hover:border-primary-container transition-all text-on-surface-variant hover:text-on-surface">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22 12a10 10 0 1 0-11.56 9.87v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.88h-2.34v6.99A10 10 0 0 0 22 12Z"/>
+        </svg>
+    </a>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/917670824489" target="_blank" aria-label="WhatsApp" class="w-12 h-12 border border-outline-variant/30 flex items-center justify-center rounded-sm hover:bg-primary-container hover:border-primary-container transition-all text-on-surface-variant hover:text-on-surface">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.44 0 .08 5.36.08 11.96c0 2.11.55 4.16 1.6 6l-1.7 6.2 6.36-1.67a11.9 11.9 0 0 0 5.7 1.45h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.18-3.49-8.5ZM12.04 21.8a9.8 9.8 0 0 1-5.02-1.38l-.36-.21-3.77.99 1.01-3.67-.23-.38a9.82 9.82 0 1 1 8.37 4.65Zm5.7-7.74c-.31-.16-1.85-.91-2.14-1.02-.29-.11-.5-.16-.71.16-.21.31-.81 1.02-.99 1.23-.18.21-.36.24-.67.08-.31-.16-1.31-.48-2.5-1.53-.93-.83-1.56-1.85-1.74-2.16-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.4-.02-.56-.08-.16-.71-1.71-.97-2.33-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.86.4-.29.31-1.1 1.07-1.1 2.61 0 1.54 1.13 3.02 1.29 3.23.16.21 2.2 3.36 5.33 4.71.74.32 1.32.51 1.77.65.74.24 1.42.21 1.95.13.59-.09 1.85-.76 2.11-1.49.26-.73.26-1.35.18-1.49-.08-.14-.29-.21-.6-.37Z"/>
+        </svg>
+    </a>
+
+</div>
+                    </div>
+                    <div class="h-64 md:h-80 w-full bg-outline-variant/20 rounded-sm overflow-hidden reveal">
+    <iframe
+        src="https://www.google.com/maps?q=27.61019,75.14276&z=18&output=embed"
+        width="100%"
+        height="100%"
+        style="border:0;"
+        loading="lazy">
+    </iframe>
+</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-inverse-surface w-full py-section-padding">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="md:col-span-1 space-y-4">
+                <a href="#home" class="brand-link block">
+                    <span class="font-headline-md text-headline-md text-primary-fixed tracking-tighter block">THE SAHIL</span>
+                    <span class="font-label-caps text-[10px] text-secondary-fixed-dim tracking-[0.25em] uppercase block -mt-1">Saloon</span>
+                </a>
+                <p class="font-body-md text-secondary-fixed-dim text-sm">Ultra-premium grooming for the modern individual who values time and excellence.</p>
+                <div class="flex gap-4">
+<a href="#" aria-label="Instagram" class="text-secondary-fixed-dim hover:text-primary-fixed transition-colors">
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.76 3.76 0 0 0 4 7.75v8.5A3.76 3.76 0 0 0 7.75 20h8.5A3.76 3.76 0 0 0 20 16.25v-8.5A3.76 3.76 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+    </svg>
+</a>
+
+<a href="#" aria-label="Facebook" class="text-secondary-fixed-dim hover:text-primary-fixed transition-colors">
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M22 12a10 10 0 1 0-11.56 9.87v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.88h-2.34v6.99A10 10 0 0 0 22 12Z"/>
+    </svg>
+</a>
+
+<a href="https://wa.me/917670824489" target="_blank" aria-label="WhatsApp" class="text-secondary-fixed-dim hover:text-primary-fixed transition-colors">
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.44 0 .08 5.36.08 11.96c0 2.11.55 4.16 1.6 6l-1.7 6.2 6.36-1.67a11.9 11.9 0 0 0 5.7 1.45h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.18-3.49-8.5ZM12.04 21.8a9.8 9.8 0 0 1-5.02-1.38l-.36-.21-3.77.99 1.01-3.67-.23-.38a9.82 9.82 0 1 1 8.37 4.65Zm5.7-7.74c-.31-.16-1.85-.91-2.14-1.02-.29-.11-.5-.16-.71.16-.21.31-.81 1.02-.99 1.23-.18.21-.36.24-.67.08-.31-.16-1.31-.48-2.5-1.53-.93-.83-1.56-1.85-1.74-2.16-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.4-.02-.56-.08-.16-.71-1.71-.97-2.33-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.86.4-.29.31-1.1 1.07-1.1 2.61 0 1.54 1.13 3.02 1.29 3.23.16.21 2.2 3.36 5.33 4.71.74.32 1.32.51 1.77.65.74.24 1.42.21 1.95.13.59-.09 1.85-.76 2.11-1.49.26-.73.26-1.35.18-1.49-.08-.14-.29-.21-.6-.37Z"/>
+    </svg>
+</a>           </div>
+            </div>
+            <div class="space-y-4">
+                <h5 class="font-label-caps text-surface uppercase text-xs tracking-[0.15em]">Quick Links</h5>
+                <ul class="space-y-3 font-body-md text-secondary-fixed-dim text-sm">
+                    <li><a class="hover:text-primary-fixed hover:underline decoration-primary-fixed underline-offset-4 transition-all" href="#home">Home</a></li>
+                    <li><a class="hover:text-primary-fixed hover:underline decoration-primary-fixed underline-offset-4 transition-all" href="#about">About</a></li>
+                    <li><a class="hover:text-primary-fixed hover:underline decoration-primary-fixed underline-offset-4 transition-all" href="#gallery">Gallery</a></li>
+                    <li><a class="hover:text-primary-fixed hover:underline decoration-primary-fixed underline-offset-4 transition-all" href="#blog">Blog</a></li>
+                    <li><a class="hover:text-primary-fixed hover:underline decoration-primary-fixed underline-offset-4 transition-all" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h5 class="font-label-caps text-surface uppercase text-xs tracking-[0.15em]">Services</h5>
+                <ul class="space-y-3 font-body-md text-secondary-fixed-dim text-sm">
+                    <li><a class="hover:text-primary-fixed hover:underline decoration-primary-fixed underline-offset-4 transition-all" href="#services">Hair Cut &amp; Styling</a></li>
+                    <li><a class="hover:text-primary-fixed hover:underline decoration-primary-fixed underline-offset-4 transition-all" href="#services">Color &amp; Treatment</a></li>
+                    <li><a class="hover:text-primary-fixed hover:underline decoration-primary-fixed underline-offset-4 transition-all" href="#services">Beard &amp; Facial</a></li>
+                    <li><a class="hover:text-primary-fixed hover:underline decoration-primary-fixed underline-offset-4 transition-all" href="#services">Bridal &amp; Party Makeup</a></li>
+                    <li><a class="hover:text-primary-fixed hover:underline decoration-primary-fixed underline-offset-4 transition-all" href="#services">Premium Groom Package</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h5 class="font-label-caps text-surface uppercase text-xs tracking-[0.15em]">Contact</h5>
+                <ul class="space-y-3 font-body-md text-secondary-fixed-dim text-sm">
+                    <li>123 Luxury Lane, Elite Estate<br />Metropolis, NY 10001</li>
+                    <li><a href="tel:7670824489" class="hover:text-primary-fixed transition-colors">76708 24489</a></li>
+                    <li><a href="mailto:thesahilsaloon@gmail.com" class="hover:text-primary-fixed transition-colors">thesahilsaloon@gmail.com</a></li>
+                    <li>Open Daily 10:00 AM – 9:00 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-16 pt-8 border-t border-outline/10 text-center px-margin-mobile">
+            <p class="font-label-caps text-[10px] text-secondary-fixed-dim opacity-60 uppercase tracking-[0.2em]">© 2024 THE SAHIL. ULTRA-PREMIUM GROOMING. ALL RIGHTS RESERVED.</p>
+        </div>
+        <!-- Back to Top -->
+        <button id="backToTop" class="scroll-top-btn fixed z-40 w-12 h-12 bg-primary-container text-on-primary-container rounded-full shadow-lg flex items-center justify-center hover:bg-on-surface hover:text-surface transition-all duration-300 right-4">
+            <span class="material-symbols-outlined">arrow_upward</span>
+        </button>
+    </footer>
+
+    <!-- ===== DESKTOP FLOATING BUTTONS ===== -->
+    <div class="desktop-floating">
+        <a href="https://wa.me/917670824489" target="_blank" class="floating-btn whatsapp" aria-label="WhatsApp">
+            <span class="material-symbols-outlined text-2xl">chat</span>
+        </a>
+        <a href="tel:7670824489" class="floating-btn call" aria-label="Call">
+            <span class="material-symbols-outlined text-2xl">call</span>
+        </a>
+        <a href="#book" class="floating-btn book" aria-label="Book">
+            <span class="material-symbols-outlined text-2xl">calendar_month</span>
+        </a>
+    </div>
+
+    <!-- ===== BOTTOM NAV BAR (Mobile only) ===== -->
+    <nav class="bottom-nav fixed bottom-0 w-full z-50 bg-surface/95 backdrop-blur-2xl border-t border-outline-variant/30 shadow-[0px_-12px_32px_rgba(44,44,44,0.04)] h-20 px-4 justify-around items-center">
+        <a href="https://wa.me/917670824489" target="_blank" class="flex flex-col items-center justify-center text-on-secondary-fixed-variant hover:text-primary transition-colors p-2">
+            <span class="material-symbols-outlined text-xl">chat</span>
+            <span class="font-label-caps text-[9px] mt-0.5">WhatsApp</span>
+        </a>
+        <a href="tel:7670824489" class="flex flex-col items-center justify-center text-on-secondary-fixed-variant hover:text-primary transition-colors p-2">
+            <span class="material-symbols-outlined text-xl">call</span>
+            <span class="font-label-caps text-[9px] mt-0.5">Call</span>
+        </a>
+        <a href="#book" class="flex flex-col items-center justify-center text-surface bg-primary-container px-6 py-2 rounded-sm transition-all active:scale-95 shadow-md">
+            <span class="material-symbols-outlined text-xl" style="font-variation-settings:'FILL'1;">calendar_month</span>
+            <span class="font-label-caps text-[9px] mt-0.5 text-on-primary-container">Book</span>
+        </a>
+    </nav>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // ===== SCROLL REVEAL =====
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ===== TESTIMONIAL SLIDER =====
+        const track = document.getElementById('testimonialTrack');
+        const dotsContainer = document.getElementById('testimonialDots');
+        const cards = track.querySelectorAll('.testimonial-card');
+        const totalCards = cards.length;
+        let currentIndex = 0;
+        let autoSlideInterval = null;
+        let isMobile = window.innerWidth < 768;
+        let cardsPerView = isMobile ? 1 : 3;
+        let totalSlides = Math.ceil(totalCards / cardsPerView);
+
+        function getCardsPerView() {
+            return window.innerWidth < 768 ? 1 : 3;
+        }
+
+        function getTotalSlides() {
+            const perView = getCardsPerView();
+            return Math.ceil(totalCards / perView);
+        }
+
+        function getSlideWidth() {
+            const perView = getCardsPerView();
+            const gap = 24;
+            const containerWidth = track.parentElement.clientWidth;
+            return (containerWidth - (perView - 1) * gap) / perView;
+        }
+
+      function updateSlider() {
+    const total = Math.ceil(totalCards / getCardsPerView());
+
+    currentIndex = Math.max(0, Math.min(currentIndex, total - 1));
+
+    track.style.transform =
+        `translateX(-${cards[currentIndex].offsetLeft}px)`;
+
+    updateDots();
+}
+
+        function updateDots() {
+            const perView = getCardsPerView();
+            const total = Math.ceil(totalCards / perView);
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < total; i++) {
+                const dot = document.createElement('button');
+                dot.className = `testimonial-dot ${i === currentIndex ? 'active' : ''}`;
+                dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                dot.addEventListener('click', () => {
+                    currentIndex = i;
+                    updateSlider();
+                    resetAutoSlide();
+                });
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function startAutoSlide() {
+            if (autoSlideInterval) clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(() => {
+                const perView = getCardsPerView();
+                const total = Math.ceil(totalCards / perView);
+                currentIndex = (currentIndex + 1) % total;
+                updateSlider();
+            }, 3000);
+        }
+
+        function resetAutoSlide() {
+            if (autoSlideInterval) {
+                clearInterval(autoSlideInterval);
+                startAutoSlide();
+            }
+        }
+
+        // Initialize
+        function initTestimonials() {
+            const perView = getCardsPerView();
+            totalSlides = Math.ceil(totalCards / perView);
+            if (currentIndex >= totalSlides) currentIndex = totalSlides - 1;
+            if (currentIndex < 0) currentIndex = 0;
+            updateSlider();
+            startAutoSlide();
+        }
+
+        // Handle resize
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                const newIsMobile = window.innerWidth < 768;
+                if (newIsMobile !== isMobile) {
+                    isMobile = newIsMobile;
+                    const perView = getCardsPerView();
+                    totalSlides = Math.ceil(totalCards / perView);
+                    if (currentIndex >= totalSlides) currentIndex = totalSlides - 1;
+                    if (currentIndex < 0) currentIndex = 0;
+                    updateSlider();
+                    updateDots();
+                } else {
+                    updateSlider();
+                }
+            }, 200);
+        });
+
+        // Pause on hover
+        track.addEventListener('mouseenter', () => {
+            if (autoSlideInterval) clearInterval(autoSlideInterval);
+        });
+        track.addEventListener('mouseleave', () => {
+            startAutoSlide();
+        });
+
+        // Touch support for mobile
+        let startX = 0;
+        let isDragging = false;
+        track.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            isDragging = true;
+            if (autoSlideInterval) clearInterval(autoSlideInterval);
+        });
+        track.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+        });
+        track.addEventListener('touchend', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            const endX = e.changedTouches[0].clientX;
+            const diff = startX - endX;
+            const perView = getCardsPerView();
+            const total = Math.ceil(totalCards / perView);
+            if (Math.abs(diff) > 50) {
+                if (diff > 0 && currentIndex < total - 1) {
+                    currentIndex++;
+                } else if (diff < 0 && currentIndex > 0) {
+                    currentIndex--;
+                }
+                updateSlider();
+            }
+            startAutoSlide();
+        });
+
+        // Initialize
+        initTestimonials();
+
+        // ===== HAMBURGER MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.classList.toggle('mobile-menu-open');
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileMenu.classList.contains('active')) toggleMenu();
+            });
+        });
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY > 50;
+            if (scrolled) {
+                navbar.classList.add('shadow-lg');
+                navbar.style.background = '#fbf9f9';
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.style.background = '#fbf9f9';
+            }
+        });
+
+        // ===== BACK TO TOP BUTTON =====
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== GALLERY FILTERS =====
+        const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ===== BOOKING FORM =====
+        function handleBooking(e) {
+            e.preventDefault();
+            const popup = document.getElementById('successPopup');
+            popup.style.display = 'flex';
+            setTimeout(() => popup.classList.add('active'), 10);
+            e.target.reset();
+        }
+
+        function closeSuccess() {
+            const popup = document.getElementById('successPopup');
+            popup.classList.remove('active');
+            setTimeout(() => { popup.style.display = 'none'; }, 400);
+        }
+
+        document.getElementById('successPopup').addEventListener('click', function(e) {
+            if (e.target === this) closeSuccess();
+        });
+
+        // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== KEYBOARD ACCESSIBILITY =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (mobileMenu.classList.contains('active')) toggleMenu();
+                if (document.getElementById('successPopup').style.display === 'flex') closeSuccess();
+            }
+        });
+
+        console.log('✨ THE SAHIL — Ultra-Premium Luxury Salon');
+    </script>
+
+</body>
+
+</html>
