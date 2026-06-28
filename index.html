@@ -1174,19 +1174,19 @@
                         <form id="bookingForm" class="space-y-5" onsubmit="handleBooking(event)">
                             <div>
                                 <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Full Name</label>
-                                <input type="text" class="form-input" placeholder="Your full name" required />
+                                <input type="text" name="name" class="form-input" placeholder="Enter First Name" required />
                             </div>
                             <div>
                                 <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Phone Number</label>
-                                <input type="tel" class="form-input" placeholder="Your phone number" required />
+                                <input type="tel" name="phone" class="form-input" placeholder="Enter Your 10 digit mobile number" maxlength="10" pattern="[6-9]{1}[0-9]{9}" required />
                             </div>
                             <div>
                                 <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Email</label>
-                                <input type="email" class="form-input" placeholder="Your email address" required />
+                                <input type="email" name="email" class="form-input" placeholder="Your email address" required />
                             </div>
                             <div>
                                 <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Select Service</label>
-                                <select class="form-input appearance-none bg-surface">
+                                <select name="service" class="form-input appearance-none bg-surface">
                                     <option value="">Choose a service</option>
                                     <option>Hair Cut</option>
                                     <option>Hair Styling</option>
@@ -1211,29 +1211,62 @@
                             <div class="grid grid-cols-2 gap-4">
                                 <div>
                                     <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Preferred Date</label>
-                                    <input type="date" class="form-input" required />
+                                    <input name="date" type="date" id="bookingDate" class="form-input" required />
                                 </div>
                                 <div>
                                     <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Preferred Time</label>
-                                    <input type="time" class="form-input" required />
+                                    <input name="time" type="time" id="bookingTime" class="form-input" required />
                                 </div>
                             </div>
-                            <div>
+                           <div>
                                 <label class="font-label-caps text-xs tracking-[0.15em] text-on-surface-variant block mb-1.5">Message (Optional)</label>
-                                <textarea class="form-input" rows="3" placeholder="Any special requests..."></textarea>
+                                <textarea name="message" class="form-input" rows="3" placeholder="Any special requests..."></textarea>
                             </div>
                             <button type="submit" class="w-full font-button text-button bg-inverse-surface text-surface py-4 hover:bg-primary-container hover:text-on-primary-container transition-all duration-500 tracking-widest uppercase text-sm">
                                 Book Appointment
                             </button>
                         </form>
-                        <div id="successPopup" class="success-popup fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4" style="display:none;">
+                        <!---<div id="successPopup" class="success-popup fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4" style="display:none;">
                             <div class="bg-surface p-8 md:p-12 max-w-md w-full text-center rounded-sm shadow-2xl">
                                 <span class="material-symbols-outlined text-6xl text-primary-fixed" style="font-variation-settings:'FILL'1;">check_circle</span>
                                 <h3 class="font-headline-md text-xl text-on-surface mt-4">Appointment Confirmed!</h3>
                                 <p class="font-body-md text-on-surface-variant mt-2">We'll reach out to you within 2 hours to confirm your booking.</p>
                                 <button onclick="closeSuccess()" class="mt-6 font-button text-button bg-inverse-surface text-surface px-8 py-3 hover:bg-primary-container hover:text-on-primary-container transition-all tracking-widest uppercase text-sm">Close</button>
                             </div>
-                        </div>
+                        </div>-->
+
+<div id="successPopup" 
+class="success-popup fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4" 
+style="display:none;">
+	
+<div class="bg-surface p-8 md:p-12 max-w-md w-full text-center rounded-sm shadow-2xl">
+<span class="material-symbols-outlined text-6xl text-primary-fixed"
+style="font-variation-settings:'FILL'1;">
+check_circle
+</span>
+<h3 class="font-headline-md text-xl text-on-surface mt-4">
+Appointment Almost Confirmed!
+</h3>
+
+<p class="font-body-md text-on-surface-variant mt-3">
+Your booking details are ready.
+<br><br>
+Click <b>Continue to WhatsApp</b> to send your appointment request.
+</p>
+
+<div class="mt-6 flex flex-col gap-3">
+<button onclick="continueToWhatsApp()"
+class="bg-green-600 text-white py-3 uppercase tracking-widest">
+Continue to WhatsApp
+</button>
+
+<button onclick="closeSuccess()"
+class="border py-3 uppercase tracking-widest">
+Close
+</button>
+</div>
+</div>
+</div>
                     </div>
                 </div>
             </div>
@@ -1629,23 +1662,201 @@
         });
 
         // ===== BOOKING FORM =====
-        function handleBooking(e) {
-            e.preventDefault();
-            const popup = document.getElementById('successPopup');
-            popup.style.display = 'flex';
-            setTimeout(() => popup.classList.add('active'), 10);
-            e.target.reset();
-        }
+        // =============================
+// WHATSAPP BOOKING
+// =============================
 
-        function closeSuccess() {
-            const popup = document.getElementById('successPopup');
-            popup.classList.remove('active');
-            setTimeout(() => { popup.style.display = 'none'; }, 400);
-        }
+let whatsappURL = "";
 
-        document.getElementById('successPopup').addEventListener('click', function(e) {
-            if (e.target === this) closeSuccess();
-        });
+
+// =============================
+// SET MINIMUM DATE
+// =============================
+
+window.addEventListener("load", () => {
+
+    const today = new Date()
+        .toISOString()
+        .split("T")[0];
+
+    const dateField = document.getElementById("bookingDate");
+
+    if(dateField){
+        dateField.min = today;
+    }
+
+});
+
+
+
+// =============================
+// FORM SUBMIT
+// =============================
+
+function handleBooking(e){
+
+    e.preventDefault();
+
+
+    const form = document.getElementById("bookingForm");
+
+
+    const name =
+    form.querySelector('input[type="text"]').value.trim();
+
+
+    const phone =
+    form.querySelector('input[type="tel"]').value.trim();
+
+
+    const email =
+    form.querySelector('input[type="email"]').value.trim();
+
+
+    const service =
+    form.querySelector("select").value;
+
+
+    const date =
+    document.getElementById("bookingDate").value;
+
+
+    const time =
+    document.getElementById("bookingTime").value;
+
+
+    const message =
+    form.querySelector("textarea").value.trim();
+
+    // =============================
+    // PHONE VALIDATION
+    // =============================
+    const phoneField =
+    form.querySelector('input[type="tel"]');
+
+    const phoneRegex = /^[6-9]\d{9}$/;
+	
+    if(!phoneRegex.test(phone)){
+        phoneField.setCustomValidity(
+        "Please enter a valid 10 digit mobile number."
+        );
+        phoneField.reportValidity();
+        return;
+
+
+    }else{
+
+        phoneField.setCustomValidity("");
+    }
+
+    // =============================
+    // SERVICE VALIDATION
+    // =============================
+    if(service === ""){
+        alert("Please select a service.");
+        return;
+    }
+
+    // =============================
+    // DATE & TIME VALIDATION
+    // =============================
+    const now = new Date();
+    const todayDate =
+    now.toISOString().split("T")[0];
+	
+    const selectedDateTime =
+    new Date(`${date}T${time}`);
+
+    // Only check time if selected date is today
+    if(date === todayDate){
+
+        if(selectedDateTime < now){
+
+            const timeField =
+            document.getElementById("bookingTime");
+            timeField.setCustomValidity(
+            "Please select current or future time."
+            );
+            timeField.reportValidity();
+            return;
+        }
+    }
+
+	// Clear validation
+    document
+    .getElementById("bookingTime")
+    .setCustomValidity("");
+	
+    document
+    .getElementById("bookingDate")
+    .setCustomValidity("");
+
+    // =============================
+    // WHATSAPP MESSAGE
+    // =============================
+    const whatsappNumber =
+    "919950399752";
+    const text =
+`🌟 *New Appointment Booking*
+👤 Name : ${name}
+📞 Phone : ${phone}
+📧 Email : ${email}
+💇 Service : ${service}
+📅 Date : ${date}
+⏰ Time : ${time}
+📝 Message :
+
+${message}`;
+	
+    whatsappURL =
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+    // =============================
+    // SHOW SUCCESS POPUP
+    // =============================
+    const popup =
+    document.getElementById("successPopup");
+    popup.style.display = "flex";
+    setTimeout(()=>{
+        popup.classList.add("active");
+
+    },10);
+    form.reset();
+}
+		
+// =============================
+// CONTINUE WHATSAPP
+// =============================
+function continueToWhatsApp(){
+    closeSuccess();
+    if(whatsappURL){
+        window.open(
+        whatsappURL,
+        "_blank"
+        );
+    }
+}
+
+// =============================
+// CLOSE POPUP
+// =============================
+function closeSuccess(){
+    const popup =
+    document.getElementById("successPopup");
+    popup.classList.remove("active");
+    setTimeout(()=>{
+        popup.style.display="none";
+    },400);
+}
+
+// Close popup by outside click
+document
+.getElementById("successPopup")
+.addEventListener("click",function(e){
+    if(e.target === this){
+        closeSuccess();
+    }
+});
 
         // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
